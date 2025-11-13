@@ -12,7 +12,9 @@ class MyWidget extends StatefulWidget {
 }
 
 class _MyWidgetState extends State<MyWidget> {
-  int compteur=0;
+  int compteur = 0;
+  double degre = 0;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -23,14 +25,72 @@ class _MyWidgetState extends State<MyWidget> {
             children: [
               Text("Atelier 4 - StatefulWidget"),
               Text("La valeur du compteur est : $compteur"),
+
+              SizedBox(height: 20),
+
               ElevatedButton(
                 onPressed: () {
                   setState(() {
                     compteur++;
                   });
-                  },
-                  child: Text("Incrémenter"))
-          
+                },
+                child: Text("Incrémenter"),
+              ),
+
+              SizedBox(height: 20),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur--;
+                      });
+                    },
+                    child: Text("-"),
+                  ),
+
+                  SizedBox(width: 10),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur = 0;
+                      });
+                    },
+                    child: Text("Réinitialiser"),
+                  ),
+
+                  SizedBox(width: 10),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur++;
+                      });
+                    },
+                    child: Text("+"),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+
+Text("Merci de choisir le degré de rotation"),
+
+Slider(
+  value: degre,
+  min: 0,
+  max: 360,
+  onChanged: (value) {
+    setState(() {
+      degre = value;
+    });
+  },
+),
+
+Text("Le degré choisi est ${degre.toStringAsFixed(0)}"),
+
             ],
           ),
         ),
